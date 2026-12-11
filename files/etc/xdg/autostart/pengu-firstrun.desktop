@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=PenguOS First Run
+Exec=/usr/local/bin/pengu-firstrun
+NoDisplay=true

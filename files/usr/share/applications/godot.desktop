@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Godot Engine
+Comment=Mesin game 2D
+Exec=/opt/godot/godot
+Icon=/usr/share/icons/hicolor/scalable/apps/godot.svg
+Type=Application
+Categories=Development;IDE;

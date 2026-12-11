@@ -1,0 +1,4 @@
+{
+  "logo": { "type": "file", "source": "/etc/pengu/logo.txt", "color": { "1": "cyan" } },
+  "modules": ["title","separator","os","kernel","uptime","packages","shell","de","cpu","memory","break","colors"]
+}

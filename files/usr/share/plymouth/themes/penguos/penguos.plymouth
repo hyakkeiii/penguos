@@ -1,0 +1,8 @@
+
+[Plymouth Theme]
+Name=PenguOS
+Description=PenguOS boot splash
+ModuleName=script
+[script]
+ImageDir=/usr/share/plymouth/themes/penguos
+ScriptFile=/usr/share/plymouth/themes/penguos/penguos.script

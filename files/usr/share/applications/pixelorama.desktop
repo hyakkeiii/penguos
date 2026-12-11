@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Pixelorama
+Comment=Editor pixel art
+Exec=/usr/local/bin/pixelorama
+Icon=applications-graphics
+Type=Application
+Categories=Graphics;

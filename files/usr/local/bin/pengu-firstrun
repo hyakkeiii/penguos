@@ -1,0 +1,50 @@
+#!/bin/bash
+MARK="$HOME/.config/pengu/firstrun.done"
+[ -f "$MARK" ] && exit 0
+mkdir -p "$HOME/.config/pengu"; sleep 3
+WP=/usr/share/backgrounds/penguos/penguos-default.jpg
+xf() { xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"; }
+
+# 1. Struktur proyek game
+[ -d "$HOME/GameDev" ] || cp -r /etc/pengu/template "$HOME/GameDev"
+
+# 2. Tema gelap ringan
+xf xsettings /Net/ThemeName string "Arc-Dark"
+xf xsettings /Net/IconThemeName string "Papirus-Dark"
+xf xsettings /Gtk/FontName string "Inter 10"
+xf xsettings /Gtk/MonospaceFontName string "Fira Code 10"
+xf xfwm4 /general/theme string "Arc-Dark"
+xf xfwm4 /general/show_dock_shadow bool false
+xf xfwm4 /general/show_popup_shadow bool false
+xf xfwm4 /general/show_frame_shadow bool false
+xf xfce4-panel /panels/dark-mode bool true
+
+# 3. Wallpaper semua monitor
+for m in $(xrandr | awk '/ connected/{print $1}'); do
+  xf xfce4-desktop "/backdrop/screen0/monitor${m}/workspace0/last-image" string "$WP"
+  xf xfce4-desktop "/backdrop/screen0/monitor${m}/workspace0/image-style" int 5
+done
+xfconf-query -c xfce4-desktop -l | grep last-image | while read p; do xfconf-query -c xfce4-desktop -p "$p" -s "$WP"; done
+
+# 4. Shortcut keyboard
+sc() { xf xfce4-keyboard-shortcuts "/commands/custom/$1" string "$2"; }
+sc "<Super>g" godot
+sc "<Super>c" code
+sc "<Super>k" krita
+sc "<Super>p" pixelorama
+sc "<Super>t" tiled
+sc "<Super>Return" xfce4-terminal
+
+# 5. Ikon desktop (dipercaya)
+mkdir -p "$HOME/Desktop"
+for a in godot code krita pixelorama; do
+  f="$HOME/Desktop/$a.desktop"
+  cp /usr/share/applications/$a.desktop "$f" && chmod +x "$f"
+  gio set "$f" metadata::xfce-exe-checksum "$(sha256sum "$f" | awk '{print $1}')" 2>/dev/null
+done
+
+# 6. Git dan ekstensi Godot untuk VS Code
+git config --global init.defaultBranch main
+(command -v code >/dev/null && code --install-extension geequlim.godot-tools >/dev/null 2>&1 &)
+
+touch "$MARK"

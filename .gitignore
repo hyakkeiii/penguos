@@ -1,0 +1,7 @@
+*.iso
+*.snap
+*.squashfs
+*.md5
+*.sha256
+live-fs/
+bootstrap-fs/

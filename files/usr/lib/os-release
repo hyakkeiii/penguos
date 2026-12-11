@@ -1,0 +1,10 @@
+PRETTY_NAME="PenguOS 1.0 amd64 (Cubic 2026-12-11 07:19)"
+NAME="PenguOS"
+VERSION_ID="1.0"
+VERSION="1.0 (PenguinLV999)"
+ID=penguos
+ID_LIKE="ubuntu debian"
+HOME_URL="https://github.com/PenguinLV999"
+LOGO=penguos
+VERSION_CODENAME=noble
+UBUNTU_CODENAME=noble
